@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Jua&family=Nunito:wght@400;600;700;800&display=swap"
+    rel="stylesheet">
+  <title>Pokemon Pokedex</title>
+</head>
+
+<body>
+  <div id="root"></div>
+  <!-- SVG Filter for Pencil Sketch Effect -->
+  <svg style="display: none;">
+    <defs>
+      <filter id="sketch">
+        <!-- 1. Grayscale -->
+        <feColorMatrix type="saturate" values="0" result="gray" />
+
+        <!-- 2. Invert -->
+        <feColorMatrix in="gray" type="matrix" values="-1 0 0 0 1
+                                                         0 -1 0 0 1
+                                                         0 0 -1 0 1
+                                                         0 0 0 1 0" result="inverted" />
+
+        <!-- 3. Blur (Increased to 2 for thicker lines) -->
+        <feGaussianBlur in="inverted" stdDeviation="2" result="blurred" />
+
+        <!-- 4. Color Dodge -->
+        <feBlend mode="color-dodge" in="gray" in2="blurred" result="dodge" />
+
+        <!-- 5. Contrast/Threshold (Adjusted intercept to -18 for darker lines) -->
+        <feComponentTransfer in="dodge">
+          <feFuncR type="linear" slope="20" intercept="-18" />
+          <feFuncG type="linear" slope="20" intercept="-18" />
+          <feFuncB type="linear" slope="20" intercept="-18" />
+        </feComponentTransfer>
+
+        <!-- 6. Ensure purely black and white -->
+        <feColorMatrix type="matrix" values="0.33 0.33 0.33 0 0
+                                               0.33 0.33 0.33 0 0
+                                               0.33 0.33 0.33 0 0
+                                               0    0    0    1 0" />
+      </filter>
+    </defs>
+  </svg>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>
